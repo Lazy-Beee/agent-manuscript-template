@@ -111,9 +111,13 @@ Do not keep the output `.docx` open in Word while rendering; Word locks the file
 python tools/wordcount.py
 ```
 
-Reports the Abstract, the body (§1 to Conclusions), body with captions, and the main-text
-total, approximating Word (equations, tables, captions, references and citation brackets
-excluded).
+Reports, by section, the count Microsoft Word gives the rendered docx (an inline equation
+is one word, citations count as written, en dashes split words), in four parts: text,
+captions, tables and display equations. The default main-text total is the headings and
+paragraphs of §1 to Conclusions without the abstract; the summary adds the abstract,
+captions, tables and equations, the appendix and the whole document, and `--abstract`,
+`--captions`, `--tables`, `--equations` and `--appendix` select a total. Counting rules
+and the journals' length rules: the docstring of `tools/wordcount.py`.
 
 ## Conventions
 
