@@ -81,6 +81,7 @@ bookkeeping lives next to the data, not here.
 | `figures/` | Content-named PNGs (gitignored); `figures/README.md` holds the only figure-number map; `figures/scripts/` the generators |
 | `references/` | One `.bib` per cited paper; PDFs gitignored; text sidecars in `extracted_text/`; the usage map (`README.md`), the citation audit and the related-work record |
 | `tools/` | Renumbering (sections, appendices, citations, figures/tables), number check, text review, citation usage map, word count, section extract |
+| `independent_check/` | Checks of the draft against its sources by a session that wrote neither: the rules, the form of the report, one folder per check |
 | `.claude/skills/manuscript-to-docx/` | Preflight checker, render scripts, Lua filters, reference doc, judgment checklist |
 | `.claude/skills/final-check/` | One pass over all checks: the scripts, then a reading pass, each finding compared with the recorded decisions |
 | `.claude/skills/paper-download/` | DOI verification, the open-access lookup and download, and the collector and finalizer scripts for `references/download_list.md` |

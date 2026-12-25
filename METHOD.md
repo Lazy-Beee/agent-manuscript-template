@@ -47,6 +47,7 @@ messages.
   | `known_inconsistencies.md` | Accepted differences between the text and the implementation | Entries only after the author accepts them; never re-raised |
   | `text_review.md` | How changes to the draft are reviewed; trusted points and version tags | See Section 3 |
   | `provenance/` | The source of every number in the prose, and the checks behind the text | A number and its row change in the same commit; see Section 12 |
+  | `independent_check/` | Reports of checks by a session that wrote neither the text nor the data | On the author's word, on a trusted point; see Section 12 |
   | `figures/README.md` | Figure provenance; the only place figure numbers appear | Figures are content-named, so reordering is a Markdown-only change |
   | `references/README.md`, `citation_audit.md` | Citation number to `.bib` map; claim-support audit | Reconciled after every renumbering; the audit is a check before each version |
   | `references/related_work_comparison.md` | Positioning against the closest prior work | Off-manuscript, for the rebuttal |
@@ -272,6 +273,11 @@ drifts; it is never edited by hand. Content any journal benefits from goes into 
   recomputes the numbers that come from frozen data, compares them with the draft under one
   rounding rule, and lists the numbers without a row. A changed data set therefore shows
   every sentence that has to follow. The rules are in `provenance/rules.md`.
+- **Independent check** (`independent_check/`): before a submission, a new session that wrote
+  neither the draft nor the data recomputes the numbers from their sources, opens every
+  figure against its caption, and compares the captions with the runs. The number check
+  cannot find a register row that names the wrong source or population, and this check can.
+  The report rates each finding, names what was not checked, and changes nothing.
 - README names the code version behind every case (tag and commit), the executable or
   environment, a per-run acceptance check, and what changed in the code since. Trust a tag
   over a build-time version stamp, and keep the tags that anchor history a squash merge

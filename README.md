@@ -133,6 +133,7 @@ A new repository contains:
 | `figures/` | Figures by content name, their scripts, and the figure-number map |
 | `references/` | One `.bib` per cited paper, the citation map and audit, the related-work record |
 | `tools/` | Renumber sections, appendices, citations, figures and tables; number check; text review; citation usage map; word count; section extract |
+| `independent_check/` | Rules and report form for a second check of the numbers and figures by a session that wrote neither the text nor the data |
 | `.claude/skills/manuscript-to-docx/` | Pre-render checks, render scripts, Word styles, review checklist |
 | `.claude/skills/final-check/` | One pass over all checks, scripts first and then a reading pass, before finalizing or submitting; settled points are not raised again |
 | `.claude/skills/paper-download/` | Turns `references/download_list.md` into named PDFs in `references/`: DOI verification on Crossref, the open-access copies found on OpenAlex fetched at a polite rate, a list of the closed papers for you to get through your library, a collector that names and files the PDFs you save, a finalizer that ticks the list |

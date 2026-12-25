@@ -94,6 +94,8 @@ tables of the appendices are not counted. Example of a row (shown as a list):
       its header); each finding decided by the author.
 - [ ] `python tools/check_numbers.py --uncovered`: no problem, and every number has a row or
       is accepted without one.
+- [ ] Independent check of the trusted point before the submission, if the author asks for one
+      (`independent_check/README.md`); each finding decided by the author.
 - [ ] The `final-check` skill, scripts and reading pass: no "Must fix" is left.
 - [ ] Preflight plus the judgment checks of the `manuscript-to-docx` skill; report, then
       fix on the author's word; render and verify the docx.
