@@ -29,8 +29,8 @@ short name). Do not guess the title.
 - `pandoc --version` (3.0 or later) is needed for rendering the `.docx`; if it is missing,
   say how to install it (pandoc.org/installing) but continue: the repository works without
   it until the first render.
-- For figures and `-Jpg` renders: `numpy`, `matplotlib`, `pandas`, `Pillow`. Report what is
-  missing; do not install anything without the author's yes.
+- For figures, the number check and `-Jpg` renders: `numpy`, `matplotlib`, `pandas`,
+  `Pillow`. Report what is missing; do not install anything without the author's yes.
 
 ## 4. Create the repository
 
@@ -50,6 +50,8 @@ writing anything if a skeleton file would overwrite one of the folder's own file
 ## 5. Fill what is known
 
 - `README.md`: target journals; the structure if the author gave one.
+- `provenance/queries.py`: one entry in `ROOTS` per data folder outside the repository, if
+  the author named one.
 - `TODO.md`: the data-state block (what data exist and where); one item per section to
   draft; the open questions the author raised.
 - Draft: the author line, if given. Leave every other placeholder as it is.
@@ -81,9 +83,10 @@ When the repository is built on a folder that already holds work (`--into-existi
   (references listed but not cited, a table without a lead sentence, off-house-style terms)
   goes to `TODO.md` for the author, not into the text.
 - **The companion files are filled from the draft:** the notation table, the figure
-  provenance table, one `.bib` per cited paper (from any combined candidate list), the
-  references usage map, the terminology table (from the origin manuscript, when there is
-  one).
+  provenance table, the number register (results sections first; `python
+  tools/check_numbers.py --uncovered` lists what is left), one `.bib` per cited paper (from
+  any combined candidate list), the references usage map, the terminology table (from the
+  origin manuscript, when there is one).
 - Decide nothing the author has not decided: record the defaults you chose (short name,
   draft file name) in `TODO.md` so they can be changed in one place.
 
@@ -93,11 +96,13 @@ From the new repository:
 
 ```
 python .claude/skills/manuscript-to-docx/scripts/preflight_check.py "<draft stem>.md" --terminology terminology.md --notation notation.md
+python tools/check_numbers.py
 python -m unittest discover -s tools/tests
 git status
 ```
 
-The preflight should report FAIL=0, the tests should pass, and `git status` should list the
+The preflight should report FAIL=0, the number check should end without a "Problems" list,
+the tests should pass, and `git status` should list the
 new files as untracked, among them
 `.claude/skills/manuscript-to-docx/assets/reference.docx`: the skeleton's `.gitignore`
 excepts it from the `*.docx` rule, so the first commit carries the render's reference

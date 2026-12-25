@@ -75,9 +75,9 @@ comment, author decision, date) in the Provenance section.
 - **No run or analysis bookkeeping in the text.** Re-runs, repeat runs, random-seed
   realizations and reproduction checks are not mentioned; data appear as data of the case.
   Where a second realization was the evidence, state the reason instead (e.g. a small
-  sample count). Provenance goes to `TODO.md`.
-- **Every quoted number has a source** in a frozen data file or a `stats_*.py` script under
-  `figures/scripts/`.
+  sample count). Provenance goes to `provenance/`.
+- **Every quoted number has a source** and a row in `provenance/numbers.md`, which
+  `tools/check_numbers.py` compares with the draft (`provenance/rules.md`).
 
 ## 5. Equations and appendix blocks
 
@@ -171,3 +171,4 @@ authors' working decisions.)*
 - `notation.md` — symbol meanings, units, locations, open issues, accepted reuse.
 - `known_inconsistencies.md` — deliberate text-versus-implementation differences; read it
   before flagging a mismatch.
+- `provenance/` — the source of each quoted number, and the checks behind the text.

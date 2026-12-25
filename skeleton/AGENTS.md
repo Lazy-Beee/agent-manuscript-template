@@ -21,7 +21,8 @@ in `METHOD.md`.
    is handed to another session or person, stay out of it and tell the author.
 2. Authorities: `writing_conventions.md` (prose), `terminology.md` (words), `notation.md`
    (symbols), `known_inconsistencies.md` (accepted text-versus-code differences; never
-   re-raise one), `figures/README.md` (the only figure-number map).
+   re-raise one), `provenance/rules.md` (the source of each number), `figures/README.md` (the
+   only figure-number map).
 
 ## While working
 
@@ -29,20 +30,21 @@ in `METHOD.md`.
   item is reported, not folded in.
 - **The working source is `{{DRAFT}}.md`.** The `.docx` is a render; never edit it.
 - **Change the companion files in the same edit:** a symbol goes to `notation.md`, a term
-  decision to `terminology.md`, a figure change to `figures/README.md`, the decision to
-  `TODO.md`.
+  decision to `terminology.md`, a number to `provenance/numbers.md`, a figure change to
+  `figures/README.md`, the decision to `TODO.md`.
 - **Smallest sufficient edit.** Keep numbers, conditions and qualifiers. Never invent a
   number or a citation to fill a gap; mark it and ask.
 - **Line endings stay LF;** scripted edits write with `newline="\n"`. Files on disk are in
   English, whatever language the conversation uses.
-- **Every number in the text has a source:** a frozen data file or a `stats_*.py` script in
-  `figures/scripts/`.
+- **Every number in the text has a source** and a row in `provenance/numbers.md`. The
+  sentence and its row change in the same commit.
 
 ## Before reporting
 
 - `git diff --check`
 - The preflight:
   `python .claude/skills/manuscript-to-docx/scripts/preflight_check.py "{{DRAFT}}.md" --terminology terminology.md --notation notation.md`
+- `python tools/check_numbers.py` when a number, its sentence or its data changed.
 - The renumber tools as dry runs when numbering changed (`python tools/renumber_*.py`).
 - `git ls-files --eol` on touched files (want `w/lf`).
 
@@ -55,6 +57,7 @@ that need the author's decision, and that the tree is **uncommitted**.
 
 - Each decision goes into `TODO.md` with its date and source: "(author, YYYY-MM-DD)", or a
   reviewer's comment ID. Options considered and not chosen stay, with the reason.
+- A check that supports the text but is not stated in it goes to `provenance/checks.md`.
 - A lasting rule goes to `writing_conventions.md` or `terminology.md` with its provenance.
 - Run or experiment bookkeeping (launch commands, progress, archiving) goes to a notes file
   next to the data, not into this repository; TODO keeps a one-line pointer.

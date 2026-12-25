@@ -45,6 +45,7 @@ messages.
   | `terminology.md` | One preferred term per concept; spelling, hedging, punctuation | Its table feeds the preflight checker |
   | `notation.md` | Symbol meaning, unit and location; open and accepted reuse | Updated in the same edit as the equation |
   | `known_inconsistencies.md` | Accepted differences between the text and the implementation | Entries only after the author accepts them; never re-raised |
+  | `provenance/` | The source of every number in the prose, and the checks behind the text | A number and its row change in the same commit; see Section 12 |
   | `figures/README.md` | Figure provenance; the only place figure numbers appear | Figures are content-named, so reordering is a Markdown-only change |
   | `references/README.md`, `citation_audit.md` | Citation number to `.bib` map; claim-support audit | Reconciled after every renumbering; the audit is a check before each version |
   | `references/related_work_comparison.md` | Positioning against the closest prior work | Off-manuscript, for the rebuttal |
@@ -61,11 +62,12 @@ messages.
 2. **Scope one item.** An instruction becomes one item: one section, one decision, one
    figure. A finding outside it is reported, not folded in.
 3. **Edit.** Companion files change in the same edit as the draft: a symbol goes to
-   `notation.md`, a term decision to `terminology.md`, a figure change to
-   `figures/README.md`, the decision to `TODO.md`.
-4. **Check.** `git diff --check`; the preflight; the renumber tools as dry runs when
-   numbering is touched; `git ls-files --eol` on touched files; the word count when length
-   matters.
+   `notation.md`, a term decision to `terminology.md`, a number to
+   `provenance/numbers.md`, a figure change to `figures/README.md`, the decision to
+   `TODO.md`.
+4. **Check.** `git diff --check`; the preflight; `tools/check_numbers.py`; the renumber
+   tools as dry runs when numbering is touched; `git ls-files --eol` on touched files; the
+   word count when length matters.
 5. **Report.** What changed and where, what the checks say, what is open, which points need
    the author's decision, and that the tree is uncommitted.
 6. **Author review** of the diff (VS Code Source Control view) or of a rendered docx.
@@ -113,6 +115,9 @@ mechanical checks once at the end of a pass.
 - Options considered and not chosen stay, with the reason, so the question is not raised
   again.
 - A renumbering is recorded once with its old-to-new map.
+
+**Checks behind the text** go to `provenance/checks.md`: a result that supports a statement or
+answers a question that a reviewer may ask, but that the text does not state.
 
 **What stays out of the manuscript repository:** run and experiment bookkeeping (launch
 commands, progress, archiving), which goes to a notes file next to the data, with a pointer
@@ -177,7 +182,8 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
 - Content-named PNGs in `figures/`; `figures/README.md` maps each to its draft number,
   script and data.
 - `figures/scripts/`: `freeze_*.py` extracts data read-only into `figdata/`; `fig_*.py`
-  draws one figure from `figdata/`; `stats_*.py` prints numbers quoted in the text.
+  draws one figure from `figdata/`; `stats_*.py` prints numbers quoted in the text that a
+  query of the number register cannot recompute.
 - House style in `figstyle.py`: at most 6.5 in wide (the docx column), 10 pt text (DejaVu
   Sans 10 pt matches a 12 pt Aptos body in x-height), 11 pt bold panel tags, 600 dpi;
   `save()` warns when a figure is wider than the column. Check the placed size in the
@@ -216,15 +222,16 @@ In this order, each step a dry run first:
    old-to-new map in TODO
 3. `python tools/renumber_figures_tables.py --write`; update `figures/README.md`
 4. Reconcile `notation.md`; resolve every open issue
-5. Preflight plus the judgment checks of the skill's `references/checklist.md`, reported
+5. `python tools/check_numbers.py --uncovered`; every number has a row or a reason
+6. Preflight plus the judgment checks of the skill's `references/checklist.md`, reported
    before anything is fixed
-6. Render and verify the docx
+7. Render and verify the docx
 
 **Checks before each version.** A version (a git tag plus its rendered `.docx`, frozen in
 `archive/`) is cut only after: the TODO items it needs are closed or deferred; notation and
-terminology match the draft; the citation audit covers every citation added or changed
-since the last version; the preflight shows no FAIL; and the render's figure placement is
-checked. The list lives in the repository README.
+terminology match the draft; the citation audit covers every citation added or changed since
+the last version; the number check shows no problem; the preflight shows no FAIL; and the
+render's figure placement is checked. The list lives in the repository README.
 
 **Journal variants.** A journal-adapted copy lives in `journal/<journal>/` and is generated
 from the master draft by a script of exact-anchor replacements that stops when the master
@@ -232,6 +239,11 @@ drifts; it is never edited by hand. Content any journal benefits from goes into 
 
 ## 12. Provenance
 
+- **Number register** (`provenance/`): each number with a unit in the prose has a row in
+  `numbers.md` that names its sentence, its source and its run. `tools/check_numbers.py`
+  recomputes the numbers that come from frozen data, compares them with the draft under one
+  rounding rule, and lists the numbers without a row. A changed data set therefore shows
+  every sentence that has to follow. The rules are in `provenance/rules.md`.
 - README names the code version behind every case (tag and commit), the executable or
   environment, a per-run acceptance check, and what changed in the code since. Trust a tag
   over a build-time version stamp, and keep the tags that anchor history a squash merge

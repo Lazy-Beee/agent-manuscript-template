@@ -98,8 +98,10 @@ The script cannot reason about meaning. Work through `references/checklist.md`:
   revision log against the draft. Trust the manuscript, not the log; report mismatches.
 - **Abstract and Conclusions freshness**: real text, and every number and claim matches
   the body and the figures.
-- **Number / hallucination cross-check**: every quantitative claim appears, consistent, in
-  the body or a figure. Distrust round numbers and values that appear in one place only.
+- **Number / hallucination cross-check**: run `python tools/check_numbers.py` first, which
+  compares the numbers with their registered sources. Every quantitative claim appears,
+  consistent, in the body or a figure. Distrust round numbers and values that appear in one
+  place only.
 - **Citation-claim support**: each `[N]` plausibly supports its sentence.
 - **Figure sub-panel cross-refs**: cited panel letters exist and match the caption.
 - **Full read-through** for grammar, word choice, agreement, tense and flow.

@@ -46,8 +46,10 @@ commit, render options and page count.)*
 3. Citation audit (`references/citation_audit.md`): every citation added or whose usage
    changed since the last version is source-checked, every entry is cited, and the labels
    follow the current numbering. The first version audits every entry.
-4. Preflight (below) with no FAIL; each WARN accepted or fixed.
-5. Render to `.docx` and check the figure placement in the exported PDF.
+4. `python tools/check_numbers.py` without a problem; each number that `--uncovered` lists
+   gets a row or is accepted without one.
+5. Preflight (below) with no FAIL; each WARN accepted or fixed.
+6. Render to `.docx` and check the figure placement in the exported PDF.
 
 ## Computational and data provenance
 
@@ -70,9 +72,10 @@ bookkeeping lives next to the data, not here.
 | `terminology.md` | **Wording standard**: one preferred term per concept; feeds the preflight |
 | `notation.md` | **Symbol table**: meaning, unit, location, open issues, accepted reuse |
 | `known_inconsistencies.md` | **Accepted text-versus-implementation differences**; do not re-raise |
+| `provenance/` | **Number register**: the source of each number in the prose, the runs, and the checks behind the text |
 | `figures/` | Content-named PNGs (gitignored); `figures/README.md` holds the only figure-number map; `figures/scripts/` the generators |
 | `references/` | One `.bib` per cited paper; PDFs gitignored; text sidecars in `extracted_text/`; the usage map (`README.md`), the citation audit and the related-work record |
-| `tools/` | Renumbering (appendices, citations, figures/tables), citation usage map, word count, section extract |
+| `tools/` | Renumbering (appendices, citations, figures/tables), number check, citation usage map, word count, section extract |
 | `.claude/skills/manuscript-to-docx/` | Preflight checker, render scripts, Lua filters, reference doc, judgment checklist |
 | `.claude/skills/paper-download/` | DOI verification, the open-access lookup and download, and the collector and finalizer scripts for `references/download_list.md` |
 | `.vscode/` | Editor settings for reading the draft and reviewing diffs |
@@ -118,6 +121,16 @@ paragraphs of §1 to Conclusions without the abstract; the summary adds the abst
 captions, tables and equations, the appendix and the whole document, and `--abstract`,
 `--captions`, `--tables`, `--equations` and `--appendix` select a total. Counting rules
 and the journals' length rules: the docstring of `tools/wordcount.py`.
+
+## Number check
+
+```
+python tools/check_numbers.py               # summary and problems
+python tools/check_numbers.py --uncovered   # numbers without a source
+```
+
+Compares the numbers in the prose with their sources in `provenance/numbers.md`. The rules
+are in `provenance/rules.md`. Rows with a query need `pandas`.
 
 ## Conventions
 

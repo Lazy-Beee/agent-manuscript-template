@@ -24,7 +24,7 @@ Axis and colorbar labels carry a unit in brackets only when the quantity has one
 |---|---|---|
 | Freeze | `scripts/freeze_<content>.py` | Reads the raw data (simulation output, measurements) read-only and writes `scripts/figdata/<content>/` |
 | Figure | `scripts/fig_<content>.py` | Draws one figure from `figdata/` into `figures/<content>.png` |
-| Stats | `scripts/stats_<topic>.py` | Prints the numbers the text quotes, from `figdata/` |
+| Stats | `scripts/stats_<topic>.py` | Prints quoted numbers that a query of `provenance/numbers.md` cannot recompute, from `figdata/` |
 
 Frozen data fall under the `*.csv` / `*.npz` ignore rules; force-add (`git add -f`) the
 files a figure or a quoted number depends on.

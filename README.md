@@ -73,6 +73,10 @@ terms, figure list, TODO), runs the checks, and reports with the tree left **unc
   VS Code first opens the folder) adds line blame and a full history view. Because every
   commit is one reviewed item, the history reads as the manuscript's revision record.
 
+**Numbers have a source.** The agent registers each number of the text in
+`provenance/numbers.md` with the data it comes from. `python tools/check_numbers.py`
+recomputes them and shows which sentences no longer agree after a data set changed.
+
 **Decisions are written down.** Every choice you make ("keep the old figure", "call it
 the reference case") goes into `TODO.md` with its date, and lasting wording rules go into
 `writing_conventions.md` or `terminology.md`. A later session reads them before touching
@@ -115,9 +119,10 @@ A new repository contains:
 | `terminology.md` | One term per concept; checked automatically |
 | `notation.md` | Symbol table; checked automatically |
 | `known_inconsistencies.md` | Accepted differences between text and code, so they are not re-raised |
+| `provenance/` | The number register: the source of each number in the text, checked automatically, and the checks behind the text |
 | `figures/` | Figures by content name, their scripts, and the figure-number map |
 | `references/` | One `.bib` per cited paper, the citation map and audit, the related-work record |
-| `tools/` | Renumber appendices, citations, figures and tables; citation usage map; word count; section extract |
+| `tools/` | Renumber appendices, citations, figures and tables; number check; citation usage map; word count; section extract |
 | `.claude/skills/manuscript-to-docx/` | Pre-render checks, render scripts, Word styles, review checklist |
 | `.claude/skills/paper-download/` | Turns `references/download_list.md` into named PDFs in `references/`: DOI verification on Crossref, the open-access copies found on OpenAlex fetched at a polite rate, a list of the closed papers for you to get through your library, a collector that names and files the PDFs you save, a finalizer that ticks the list |
 | `.vscode/` | Word wrap for prose and diffs, LF line endings, recommended extensions |

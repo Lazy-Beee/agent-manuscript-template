@@ -3,11 +3,13 @@
 Open items for `{{DRAFT}}.md`, and the record of every decision behind the text. See also
 the in-draft `*(...)*` notes. Run bookkeeping (launch, progress, archive of simulations)
 does not belong here: it goes to a notes file in the run's data directory, with a one-line
-pointer from the item that needs it.
+pointer from the item that needs it. Checks that support the text but are not stated in it are
+in `provenance/checks.md`.
 
 **Data state ({{DATE}}) — READ THIS FIRST.** No case data are in the text yet. When data
 land, state here which runs the text uses, where they are on disk, what is frozen into
-`figures/scripts/figdata/`, and what is still pending.
+`figures/scripts/figdata/`, and what is still pending. The source of each number is in
+`provenance/numbers.md`.
 
 <!--
 Item format (delete this comment once the file has real items):
@@ -69,6 +71,8 @@ recorded commit. Delete this section if the manuscript has no origin.)*
       table and any script docstring that names a draft number.
 - [ ] Citation audit complete for every entry (`references/citation_audit.md`, method in
       its header); each finding decided by the author.
+- [ ] `python tools/check_numbers.py --uncovered`: no problem, and every number has a row or
+      is accepted without one.
 - [ ] Preflight plus the judgment checks of the `manuscript-to-docx` skill; report, then
       fix on the author's word; render and verify the docx.
 
