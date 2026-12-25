@@ -52,6 +52,8 @@ writing anything if a skeleton file would overwrite one of the folder's own file
 - `README.md`: target journals; the structure if the author gave one.
 - `provenance/queries.py`: one entry in `ROOTS` per data folder outside the repository, if
   the author named one.
+- `TODO.md`, Length limits: the limits of the first target journal, when the author gives them
+  or its guide is at hand.
 - `TODO.md`: the data-state block (what data exist and where); one item per section to
   draft; the open questions the author raised.
 - Draft: the author line, if given. Leave every other placeholder as it is.
@@ -97,13 +99,14 @@ From the new repository:
 ```
 python .claude/skills/manuscript-to-docx/scripts/preflight_check.py "<draft stem>.md" --terminology terminology.md --notation notation.md
 python tools/check_numbers.py
+python .claude/skills/final-check/scripts/final_check.py
 python -m unittest discover -s tools/tests
 git status
 ```
 
 The preflight should report FAIL=0, the number check should end without a "Problems" list,
-the tests should pass, and `git status` should list the
-new files as untracked, among them
+the final check should report "0 must fix", the tests should pass, and `git status` should
+list the new files as untracked, among them
 `.claude/skills/manuscript-to-docx/assets/reference.docx`: the skeleton's `.gitignore`
 excepts it from the `*.docx` rule, so the first commit carries the render's reference
 document and a clone can render the draft.

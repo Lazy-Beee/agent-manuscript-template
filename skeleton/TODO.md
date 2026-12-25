@@ -68,6 +68,17 @@ recorded commit. Delete this section if the manuscript has no origin.)*
 could come back. Example: "**Section 3.** The text gives the measured inlet temperature and not
 the set value, because the two differ by 4 K (author, YYYY-MM-DD).")*
 
+## Length limits
+
+The limits of the target journal, which the `final-check` skill compares with the draft. Items
+that it reads: main text words, abstract words, references, figures, tables. The figures and
+tables of the appendices are not counted. Example of a row (shown as a list):
+
+- `| abstract words | 250 | guide for authors, p. 10 |`
+
+| Item | Limit | Source |
+|---|---|---|
+
 ## Finalization (deferred)
 
 - [ ] Reconcile `notation.md` after the last equation edit; resolve every open issue and
@@ -81,6 +92,7 @@ the set value, because the two differ by 4 K (author, YYYY-MM-DD).")*
       its header); each finding decided by the author.
 - [ ] `python tools/check_numbers.py --uncovered`: no problem, and every number has a row or
       is accepted without one.
+- [ ] The `final-check` skill, scripts and reading pass: no "Must fix" is left.
 - [ ] Preflight plus the judgment checks of the `manuscript-to-docx` skill; report, then
       fix on the author's word; render and verify the docx.
 

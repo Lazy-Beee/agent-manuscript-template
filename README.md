@@ -82,6 +82,10 @@ read only what changed (`text_review.md`).
 `provenance/numbers.md` with the data it comes from. `python tools/check_numbers.py`
 recomputes them and shows which sentences no longer agree after a data set changed.
 
+**Check everything at once.** Ask for a "final check" (`/final-check` in Claude Code). The agent
+runs all scripted checks, reads the draft against a checklist, and reports what must be fixed,
+what you may want to look at and what was settled before. It changes nothing.
+
 **Decisions are written down.** Every choice you make ("keep the old figure", "call it
 the reference case") goes into `TODO.md` with its date, and lasting wording rules go into
 `writing_conventions.md` or `terminology.md`. A later session reads them before touching
@@ -130,6 +134,7 @@ A new repository contains:
 | `references/` | One `.bib` per cited paper, the citation map and audit, the related-work record |
 | `tools/` | Renumber appendices, citations, figures and tables; number check; text review; citation usage map; word count; section extract |
 | `.claude/skills/manuscript-to-docx/` | Pre-render checks, render scripts, Word styles, review checklist |
+| `.claude/skills/final-check/` | One pass over all checks, scripts first and then a reading pass, before finalizing or submitting; settled points are not raised again |
 | `.claude/skills/paper-download/` | Turns `references/download_list.md` into named PDFs in `references/`: DOI verification on Crossref, the open-access copies found on OpenAlex fetched at a polite rate, a list of the closed papers for you to get through your library, a collector that names and files the PDFs you save, a finalizer that ticks the list |
 | `.vscode/` | Word wrap for prose and diffs, LF line endings, recommended extensions |
 

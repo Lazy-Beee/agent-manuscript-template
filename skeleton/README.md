@@ -19,6 +19,9 @@ with the bundled `manuscript-to-docx` skill (preflight first, then render). The 
 the deliverable for co-authors and journals; re-render after each committed change before
 sharing.
 
+**Current render:** *(none yet. After a render, name the file, "rendered at" with the draft's
+commit in backticks, the date and the options. The `final-check` skill reads the commit.)*
+
 **Structure:**
 
 - **Abstract** — *(to be written last)*.
@@ -49,7 +52,8 @@ version, date, purpose, tag and commit, render options and page count.)*
 4. `python tools/check_numbers.py` without a problem; each number that `--uncovered` lists
    gets a row or is accepted without one.
 5. Preflight (below) with no FAIL; each WARN accepted or fixed.
-6. Render to `.docx` and check the figure placement in the exported PDF.
+6. The `final-check` skill (`/final-check`) with nothing left under "Must fix".
+7. Render to `.docx` and check the figure placement in the exported PDF.
 
 ## Computational and data provenance
 
@@ -78,6 +82,7 @@ bookkeeping lives next to the data, not here.
 | `references/` | One `.bib` per cited paper; PDFs gitignored; text sidecars in `extracted_text/`; the usage map (`README.md`), the citation audit and the related-work record |
 | `tools/` | Renumbering (appendices, citations, figures/tables), number check, text review, citation usage map, word count, section extract |
 | `.claude/skills/manuscript-to-docx/` | Preflight checker, render scripts, Lua filters, reference doc, judgment checklist |
+| `.claude/skills/final-check/` | One pass over all checks: the scripts, then a reading pass, each finding compared with the recorded decisions |
 | `.claude/skills/paper-download/` | DOI verification, the open-access lookup and download, and the collector and finalizer scripts for `references/download_list.md` |
 | `.vscode/` | Editor settings for reading the draft and reviewing diffs |
 | `archive/` | Frozen history (gitignored, read-only) |
@@ -135,6 +140,16 @@ python tools/check_numbers.py --uncovered   # numbers without a source
 
 Compares the numbers in the prose with their sources in `provenance/numbers.md`. The rules
 are in `provenance/rules.md`. Rows with a query need `pandas`.
+
+## Final check
+
+```
+python .claude/skills/final-check/scripts/final_check.py                # all scripted checks
+python .claude/skills/final-check/scripts/settled.py "<phrase>"         # was it decided before?
+```
+
+Read-only. The skill `final-check` adds the reading pass and the report. The limits of the
+target journal are in `TODO.md`, Length limits.
 
 ## Conventions
 

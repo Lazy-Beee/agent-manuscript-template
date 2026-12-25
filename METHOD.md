@@ -245,6 +245,13 @@ In this order, each step a dry run first:
    before anything is fixed
 7. Render and verify the docx
 
+**Final check.** The `final-check` skill repeats all checks in one pass. Its scripts take a few
+seconds and cover the numbers, numbering, terms, content that a decision keeps out, figures
+older than their data, the docx against the draft, and the records. A reading pass follows on
+logic, causes, consistency, figures, methods and citations. Every finding is compared with the
+recorded decisions and the draft's history before it is reported, so the author is asked only
+about open points. The skill changes nothing.
+
 **Checks before each version.** A version (a git tag on a trusted point plus its rendered
 `.docx`, frozen in `archive/`) is cut only after: the TODO items it needs are closed or
 deferred; notation and terminology match the draft; the citation audit covers every citation

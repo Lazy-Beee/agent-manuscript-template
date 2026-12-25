@@ -79,9 +79,16 @@ AI-attribution trailer unless the author asks for one. Prefixes: `text(fix)`, `t
 section: `text(fix): Section 5.4 cites Section 5.1 for the onset time, now that Section 4.2
 no longer carries it`.
 
+## Full check
+
+When the author asks for a full or final check, or whether the draft is ready, follow
+`.claude/skills/final-check/SKILL.md`. It changes nothing and reports in chat.
+
 ## Rendering
 
 On request: preflight, report, then
 `.claude/skills/manuscript-to-docx/scripts/render.ps1 "{{DRAFT}}.md"` (or `render.sh`);
 `-Jpg` / `--jpg` for a small review copy. Full procedure:
-`.claude/skills/manuscript-to-docx/SKILL.md`.
+`.claude/skills/manuscript-to-docx/SKILL.md`. After a render of the draft, update the line
+"Current render" in `README.md`. Do not render over a docx that holds comments or tracked
+changes.
