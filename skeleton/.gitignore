@@ -25,6 +25,10 @@ __pycache__/
 *.npz
 *.csv
 
+# Trial figures and their data (figures/README.md, Trial mode)
+figures/trial/
+figures/scripts/figdata_trial/
+
 # Extracted PDF text layers (derived from the gitignored reference PDFs)
 references/extracted_text/
 

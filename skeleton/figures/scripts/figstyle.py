@@ -9,21 +9,35 @@ size the reader sees: 10 pt DejaVu Sans matches the 12 pt Aptos body text in x-h
 and letter width (11 pt matched only the cap height and read visibly larger than the
 body). Rendered at high DPI so it stays crisp when zoomed in.
 
-Only the core style and save() are here; add shared helpers (scale bars, annotation
-arrows, image stacking, series colours) to this module as figures need them, so every
-script draws them the same way.
+Trial mode draws the figures from new data without touching the draft's images or figdata/:
+`--trial` on the command line of a figure script or of make_all.py (or FIG_TRIAL=1 in the
+environment) reads figdata_trial/ and writes to figures/trial/. To try a new style on the
+present data, copy figdata/ to figdata_trial/ first.
+
+Only the core style, the panel and stacking helpers and save() are here; add shared helpers
+(scale bars, annotation arrows, series colours) to this module as figures need them, so
+every script draws them the same way.
 """
 
+import io
 import os
+import sys
+
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "figdata")
+if "--trial" in sys.argv:         # taken off, so that a script's own arguments stay as they are
+    sys.argv.remove("--trial")
+    os.environ["FIG_TRIAL"] = "1"
+TRIAL = os.environ.get("FIG_TRIAL", "") not in ("", "0")
+DATA_DIR = os.path.join(HERE, "figdata_trial" if TRIAL else "figdata")
 
 SAVE_PDF = False              # set True for vector copies alongside the PNGs
 DPI = 600                     # main figures
-OUT_DIR = os.path.dirname(HERE)   # the figures/ folder
+OUT_DIR = os.path.join(os.path.dirname(HERE), "trial") if TRIAL else os.path.dirname(HERE)   # figures/
+if TRIAL:
+    os.makedirs(OUT_DIR, exist_ok=True)
 
 PANEL_LABEL_SIZE = 11         # the a) b) c) ... panel tags (bold, one step above the 10 pt text)
 PANEL_BOX_ASPECT = 3 / 4      # chart panel height/width = 3/4 -> 4:3 landscape
@@ -77,9 +91,22 @@ def set_box(ax):
     ax.set_box_aspect(PANEL_BOX_ASPECT)
 
 
-def panel_label(ax, letter):
-    """Bold upper-left panel tag, e.g. panel_label(ax, 'a') -> 'a)'."""
-    ax.set_title(f"{letter})", loc="left", fontsize=PANEL_LABEL_SIZE, fontweight="bold")
+def panel_label(ax, letter, in_layout=True):
+    """Bold upper-left panel tag, e.g. panel_label(ax, 'a') -> 'a)'. Returns the tag.
+
+    in_layout=False leaves the tag out of the tight or constrained layout, so the rows of a
+    panel grid can close up until the tag of a lower panel sits beside the x label of the panel
+    above. Keep the top row in the layout, so that its tags stay inside the figure."""
+    if in_layout:
+        return ax.set_title(f"{letter})", loc="left", fontsize=PANEL_LABEL_SIZE, fontweight="bold")
+    # the constrained layout counts an axes title whatever its in_layout flag, so the free tag
+    # is a plain text at the place of the title (axes top left, raised by the title pad)
+    from matplotlib.transforms import offset_copy
+    place = offset_copy(ax.transAxes, fig=ax.figure, y=plt.rcParams["axes.titlepad"], units="points")
+    tag = ax.text(0.0, 1.0, f"{letter})", transform=place, ha="left", va="baseline",
+                  fontsize=PANEL_LABEL_SIZE, fontweight="bold")
+    tag.set_in_layout(False)
+    return tag
 
 
 def shared_legend(fig, ax, ncol=2, y=0.0, markerscale=1, loc="lower center"):
@@ -90,17 +117,57 @@ def shared_legend(fig, ax, ncol=2, y=0.0, markerscale=1, loc="lower center"):
                       frameon=False, bbox_to_anchor=(0.5, y), markerscale=markerscale)
 
 
+def _label_artists(fig):
+    """The default extra artists of the figure and every axis label that is not empty.
+
+    matplotlib collapses the WIDTH of every axis label when it computes the tight bbox
+    (Axes.get_tightbbox -> for_layout_only), so an x-label wider than its panel that runs
+    past the figure edge is cut off; listing the labels as extra artists puts their full
+    extent back (a bare list REPLACES the default artist set, so start from that set)."""
+    return (list(fig.get_default_bbox_extra_artists())
+            + [lab for ax in fig.axes for lab in (ax.xaxis.label, ax.yaxis.label) if lab.get_text()])
+
+
+def to_image(fig):
+    """Render the figure as save() does into a PIL image and close it, for a figure that is put
+    together from parts with their own layouts (stack_images)."""
+    from PIL import Image
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.02,
+                bbox_extra_artists=_label_artists(fig))
+    plt.close(fig)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB")
+
+
+def stack_images(images, name, width_in=FIG_W_MAX, gap_in=0.12, align=None):
+    """Stack rendered parts (to_image) from top to bottom into figures/<name>.png, `width_in` wide,
+    with `gap_in` of white between them. A wider part is shrunk to that width, as the docx would
+    shrink it, and its text shrinks with it. A narrower part keeps its size and is centred, or set
+    by `align` (one of 'center', 'left', 'right' per part)."""
+    from PIL import Image
+    w = int(round(width_in * DPI))
+    parts = [im.resize((w, int(round(im.height * w / im.width))), Image.LANCZOS) if im.width > w else im
+             for im in images]
+    gap = int(round(gap_in * DPI))
+    out = Image.new("RGB", (w, sum(p.height for p in parts) + gap * (len(parts) - 1)), "white")
+    y = 0
+    for part, side in zip(parts, align or ["center"] * len(parts)):
+        x = {"center": (w - part.width) // 2, "left": 0, "right": w - part.width}[side]
+        out.paste(part, (x, y))
+        y += part.height + gap
+    path = os.path.join(OUT_DIR, name + ".png")
+    out.save(path, dpi=(DPI, DPI))
+    print(f"  wrote {name}.png")
+    _check_width(path, name)
+
+
 def save(fig, name, into_figures=True):
     """Write <name>.png (and .pdf if SAVE_PDF) into the parent figures/ folder
     (overwriting the manuscript PNG). Pass into_figures=False to keep it in scripts/."""
     out_root = OUT_DIR if into_figures else HERE
     out = os.path.join(out_root, name)
-    # matplotlib collapses the WIDTH of every axis label when it computes the tight bbox
-    # (Axes.get_tightbbox -> for_layout_only), so an x-label wider than its panel that runs
-    # past the figure edge is cut off; listing the labels as extra artists puts their full
-    # extent back (a bare list REPLACES the default artist set, so start from that set)
-    extra = (list(fig.get_default_bbox_extra_artists())
-             + [lab for ax in fig.axes for lab in (ax.xaxis.label, ax.yaxis.label) if lab.get_text()])
+    extra = _label_artists(fig)
     fig.savefig(out + ".png", dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.02,
                 bbox_extra_artists=extra)
     if SAVE_PDF:

@@ -208,6 +208,8 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
   Sans 10 pt matches a 12 pt Aptos body in x-height), 11 pt bold panel tags, 600 dpi;
   `save()` warns when a figure is wider than the column. Check the placed size in the
   rendered docx.
+- `make_all.py` redraws the figures. With `--trial` it reads `figdata_trial/` and writes to
+  `figures/trial/`, so new data are looked at before the draft's figures change.
 - Units in brackets only when the quantity has one; superseded figures move to
   `figures/retire/`.
 
