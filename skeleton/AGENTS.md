@@ -21,8 +21,9 @@ in `METHOD.md`.
    is handed to another session or person, stay out of it and tell the author.
 2. Authorities: `writing_conventions.md` (prose), `terminology.md` (words), `notation.md`
    (symbols), `known_inconsistencies.md` (accepted text-versus-code differences; never
-   re-raise one), `provenance/rules.md` (the source of each number), `figures/README.md` (the
-   only figure-number map).
+   re-raise one), `text_review.md` (how changes to the draft are reviewed),
+   `provenance/rules.md` (the source of each number), `figures/README.md` (the only
+   figure-number map).
 
 ## While working
 
@@ -64,7 +65,9 @@ that need the author's decision, and that the tree is **uncommitted**.
 
 ## Commits (when told)
 
-One item per commit, staged alone; leave anyone else's uncommitted edits unstaged. No
+One item per commit, staged alone; leave anyone else's uncommitted edits unstaged. A commit
+that changes the draft holds one change to it, because the author reviews the draft commits
+since the last trusted point (`text_review.md`). Never mark a change as reviewed. No
 AI-attribution trailer unless the author asks for one. Prefixes: `text(fix)`, `text(feat)`,
 `text(restructure)`, `text(style)`, `figures(feat|fix|data)`, `notation(fix)`,
 `docs(todo)`, `docs`, `tools(...)`. The subject says what the text now does, naming the

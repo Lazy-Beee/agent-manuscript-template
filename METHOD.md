@@ -45,6 +45,7 @@ messages.
   | `terminology.md` | One preferred term per concept; spelling, hedging, punctuation | Its table feeds the preflight checker |
   | `notation.md` | Symbol meaning, unit and location; open and accepted reuse | Updated in the same edit as the equation |
   | `known_inconsistencies.md` | Accepted differences between the text and the implementation | Entries only after the author accepts them; never re-raised |
+  | `text_review.md` | How changes to the draft are reviewed; trusted points and version tags | See Section 3 |
   | `provenance/` | The source of every number in the prose, and the checks behind the text | A number and its row change in the same commit; see Section 12 |
   | `figures/README.md` | Figure provenance; the only place figure numbers appear | Figures are content-named, so reordering is a Markdown-only change |
   | `references/README.md`, `citation_audit.md` | Citation number to `.bib` map; claim-support audit | Reconciled after every renumbering; the audit is a check before each version |
@@ -77,6 +78,14 @@ messages.
 
 **Work section by section.** Revise one section, get it approved, commit it alone; run the
 mechanical checks once at the end of a pass.
+
+**Trusted points.** A diff shows one change, but the author also needs to know what changed
+since the last full reading. When the author has read and accepted the whole draft, the
+commit gets an annotated tag `text-trusted-YYYY-MM-DD`. From then on every change to the
+draft is its own commit, and `tools/text_review.py` lists these commits and opens the draft
+beside its trusted state in VS Code. The next review reads only that difference, so a
+sentence that was already accepted cannot change unseen. A trusted point is made only on
+the author's word and is never moved. The rules are in `text_review.md`.
 
 ## 4. The docx review loop
 
@@ -167,7 +176,8 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
   | `tools(...):` | Scripts under `tools/` |
 
   The subject says what the text now does, in the present tense, naming the section.
-- Pushing, tagging and publishing are the author's acts.
+- Pushing and publishing are the author's acts. A tag (a trusted point or a version) is made
+  only on the author's word.
 
 ## 8. Parallel sessions
 
@@ -232,11 +242,12 @@ In this order, each step a dry run first:
    before anything is fixed
 7. Render and verify the docx
 
-**Checks before each version.** A version (a git tag plus its rendered `.docx`, frozen in
-`archive/`) is cut only after: the TODO items it needs are closed or deferred; notation and
-terminology match the draft; the citation audit covers every citation added or changed since
-the last version; the number check shows no problem; the preflight shows no FAIL; and the
-render's figure placement is checked. The list lives in the repository README.
+**Checks before each version.** A version (a git tag on a trusted point plus its rendered
+`.docx`, frozen in `archive/`) is cut only after: the TODO items it needs are closed or
+deferred; notation and terminology match the draft; the citation audit covers every citation
+added or changed since the last version; the number check shows no problem; the preflight
+shows no FAIL; and the render's figure placement is checked. The list lives in the
+repository README.
 
 **Journal variants.** A journal-adapted copy lives in `journal/<journal>/` and is generated
 from the master draft by a script of exact-anchor replacements that stops when the master

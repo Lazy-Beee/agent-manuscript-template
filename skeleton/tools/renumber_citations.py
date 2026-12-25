@@ -43,7 +43,7 @@ def default_md(repo_root):
     mds = [f for f in os.listdir(repo_root) if f.endswith(".md")
            and f not in ("README.md", "TODO.md", "AGENTS.md", "CLAUDE.md", "METHOD.md",
                          "terminology.md", "notation.md", "writing_conventions.md",
-                         "known_inconsistencies.md")]
+                         "known_inconsistencies.md", "text_review.md")]
     if len(mds) == 1:
         return os.path.join(repo_root, mds[0])
     raise SystemExit("Could not auto-pick the manuscript .md; pass it explicitly.")

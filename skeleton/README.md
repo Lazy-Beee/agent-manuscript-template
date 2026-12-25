@@ -35,9 +35,9 @@ sharing.
 > **Repo rule: do not modify `archive/` without explicit permission.** It is a frozen
 > record (reviewed docx versions, closed review rounds) and is gitignored.
 
-**Versions.** *(None yet. Each version is a git tag on the commit it was rendered from;
-its `.docx` is frozen in `archive/` by the author. Record: version, date, purpose, tag and
-commit, render options and page count.)*
+**Versions.** *(None yet. Each version is a git tag on a trusted point (`text_review.md`) and
+the commit it was rendered from; its `.docx` is frozen in `archive/` by the author. Record:
+version, date, purpose, tag and commit, render options and page count.)*
 
 **Checks before each version** (tag and render):
 
@@ -72,10 +72,11 @@ bookkeeping lives next to the data, not here.
 | `terminology.md` | **Wording standard**: one preferred term per concept; feeds the preflight |
 | `notation.md` | **Symbol table**: meaning, unit, location, open issues, accepted reuse |
 | `known_inconsistencies.md` | **Accepted text-versus-implementation differences**; do not re-raise |
+| `text_review.md` | **How changes to the draft are reviewed**: trusted points and version tags |
 | `provenance/` | **Number register**: the source of each number in the prose, the runs, and the checks behind the text |
 | `figures/` | Content-named PNGs (gitignored); `figures/README.md` holds the only figure-number map; `figures/scripts/` the generators |
 | `references/` | One `.bib` per cited paper; PDFs gitignored; text sidecars in `extracted_text/`; the usage map (`README.md`), the citation audit and the related-work record |
-| `tools/` | Renumbering (appendices, citations, figures/tables), number check, citation usage map, word count, section extract |
+| `tools/` | Renumbering (appendices, citations, figures/tables), number check, text review, citation usage map, word count, section extract |
 | `.claude/skills/manuscript-to-docx/` | Preflight checker, render scripts, Lua filters, reference doc, judgment checklist |
 | `.claude/skills/paper-download/` | DOI verification, the open-access lookup and download, and the collector and finalizer scripts for `references/download_list.md` |
 | `.vscode/` | Editor settings for reading the draft and reviewing diffs |
@@ -92,6 +93,9 @@ bookkeeping lives next to the data, not here.
   select the lines in the diff and run **Git: Revert Selected Ranges** from the Command
   Palette (or use the revert arrow beside a change block), then tell the agent what you
   reverted. Reject all of a file: **Discard Changes** (cannot be undone).
+- Everything since your last full reading: `python tools/text_review.py` lists the draft
+  commits since the last trusted point and opens the two states side by side
+  (`text_review.md`).
 - History: the **Timeline** view (Explorer sidebar) lists the commits that touched the open
   file; GitLens (recommended in `.vscode/extensions.json`) adds blame and history views.
 

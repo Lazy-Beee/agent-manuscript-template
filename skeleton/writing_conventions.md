@@ -278,3 +278,4 @@ authors' working decisions.)*
 - `known_inconsistencies.md` — deliberate text-versus-implementation differences; read it
   before flagging a mismatch.
 - `provenance/` — the source of each quoted number, and the checks behind the text.
+- `text_review.md` — how changes to the draft are reviewed, and the trusted points.

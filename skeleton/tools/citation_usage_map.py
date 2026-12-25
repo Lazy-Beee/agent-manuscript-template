@@ -168,7 +168,7 @@ def main():
     if draft is None:
         skip = {"README.md", "TODO.md", "AGENTS.md", "CLAUDE.md", "METHOD.md",
                 "writing_conventions.md", "terminology.md", "notation.md",
-                "known_inconsistencies.md"}
+                "known_inconsistencies.md", "text_review.md"}
         mds = [f for f in os.listdir(".") if f.endswith(".md") and f not in skip]
         if len(mds) != 1:
             raise SystemExit("Could not pick the draft; pass it explicitly.")
