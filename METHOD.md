@@ -40,7 +40,7 @@ messages.
   | File | Authority over | Rule |
   |---|---|---|
   | `README.md` | Status, structure, target journals, provenance, layout, render command | The status line carries its date |
-  | `TODO.md` | Open items, the data state, every decision with its date and source | The decision log; see Section 5 |
+  | `TODO.md` | Open items, the data state, the standing decisions with their date and source | Holds the current state only; see Section 5 |
   | `writing_conventions.md` | Paragraph, sentence, figure and equation style | Each rule carries its provenance |
   | `terminology.md` | One preferred term per concept; spelling, hedging, punctuation | Its table feeds the preflight checker |
   | `notation.md` | Symbol meaning, unit and location; open and accepted reuse | Updated in the same edit as the equation |
@@ -112,18 +112,21 @@ the author's word and is never moved. The rules are in `text_review.md`.
 
 ## 5. What is recorded where
 
-**`TODO.md` is the decision log.**
+**`TODO.md` holds the current state: the open items and the standing decisions.** Its
+history is in git, so the file stays short enough to be read at the start of each session.
 
-- A dated **data-state block** at the top says which data the text uses and what is
-  pending.
-- Items are grouped by section or workstream: a checkbox, a bold title, then the state
-  (`DONE YYYY-MM-DD`, `DECIDED`, `DRAFTED, awaiting author review`), the commit hash, and
-  the original item kept below the resolution.
-- Decisions carry their source ("(author, YYYY-MM-DD)", "(advisor meeting ...)", a
-  reviewer's comment ID); the author's reasoning is quoted.
-- Options considered and not chosen stay, with the reason, so the question is not raised
-  again.
-- A renumbering is recorded once with its old-to-new map.
+- A **data-state block** at the top says which data the text uses and what is pending.
+- An **open item** has a checkbox, a bold title, the context and the options. It is removed
+  once its result is committed, and a decision that still binds the text moves to the
+  standing decisions.
+- A **standing decision** is listed under the section of the paper that it concerns. It
+  states what holds now, with its source ("(author, YYYY-MM-DD)", "(advisor meeting ...)", a
+  reviewer's comment ID) and the reason. An option that was considered and not chosen stays
+  with the reason when the question could come back. A decision that is replaced is
+  rewritten, not kept beside the new one.
+- Before a point is raised with the author, the records and `git log -S"<phrase>"` on the
+  draft show whether it was decided before.
+- The old-to-new map of a renumbering goes into the message of the commit that applies it.
 
 **Checks behind the text** go to `provenance/checks.md`: a result that supports a statement or
 answers a question that a reviewer may ask, but that the text does not state.
@@ -233,8 +236,8 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
 In this order, each step a dry run first:
 
 1. `python tools/renumber_appendices.py --write`
-2. `python tools/renumber_citations.py --write`; reconcile the citation maps, record the
-   old-to-new map in TODO
+2. `python tools/renumber_citations.py --write`; reconcile the citation maps, put the
+   old-to-new map into the commit message
 3. `python tools/renumber_figures_tables.py --write`; update `figures/README.md`
 4. Reconcile `notation.md`; resolve every open issue
 5. `python tools/check_numbers.py --uncovered`; every number has a row or a reason

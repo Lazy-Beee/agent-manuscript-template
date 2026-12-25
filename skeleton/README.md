@@ -65,7 +65,7 @@ bookkeeping lives next to the data, not here.
 | Path | Role |
 |------|------|
 | `{{DRAFT}}.md` | **Working source** (edit this) |
-| `TODO.md` | **Decision log and open items**; data-state block at the top |
+| `TODO.md` | **Open items and standing decisions**; data-state block at the top |
 | `AGENTS.md`, `CLAUDE.md` | Rules for AI agents working here (`CLAUDE.md` imports `AGENTS.md`) |
 | `METHOD.md` | The writing-interaction method behind these rules |
 | `writing_conventions.md` | **Prose standard**: paragraphs, sentences, figures, equations, source format |

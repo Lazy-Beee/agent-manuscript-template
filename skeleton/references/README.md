@@ -6,7 +6,7 @@ file. The claim-support check of every entry is in [`citation_audit.md`](citatio
 the positioning against the closest prior work, kept off the manuscript for the rebuttal,
 is in [`related_work_comparison.md`](related_work_comparison.md). Keep this in sync whenever
 the bibliography changes, and reconcile it after every
-`tools/renumber_citations.py --write` (record the old-to-new map in `TODO.md`).
+`tools/renumber_citations.py --write` (the old-to-new map goes into the commit message).
 
 **Files.** One `.bib` per cited paper, named like its PDF: `<Author - Year - Title>.bib`.
 PDFs sit alongside for reading but are gitignored; text layers for full-text claim checks

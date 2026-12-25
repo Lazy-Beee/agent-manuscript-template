@@ -16,9 +16,10 @@ in `METHOD.md`.
 
 ## At the start of a session
 
-1. Read `README.md` (status, structure, provenance) and, in `TODO.md`, the data-state
-   block and the block of the section you are asked to work on. If TODO says that section
-   is handed to another session or person, stay out of it and tell the author.
+1. Read `README.md` (status, structure, provenance) and, in `TODO.md`, the data-state block,
+   the open items and the standing decisions of the section you are asked to work on. If
+   TODO says that section is handed to another session or person, stay out of it and tell
+   the author.
 2. Authorities: `writing_conventions.md` (prose), `terminology.md` (words), `notation.md`
    (symbols), `known_inconsistencies.md` (accepted text-versus-code differences; never
    re-raise one), `text_review.md` (how changes to the draft are reviewed),
@@ -33,6 +34,8 @@ in `METHOD.md`.
 - **Change the companion files in the same edit:** a symbol goes to `notation.md`, a term
   decision to `terminology.md`, a number to `provenance/numbers.md`, a figure change to
   `figures/README.md`, the decision to `TODO.md`.
+- **Check whether a point was decided before** you raise it or "correct" a phrase: search
+  the records and run `git log -S"<phrase>" -- "{{DRAFT}}.md"`.
 - **Smallest sufficient edit.** Keep numbers, conditions and qualifiers. Never invent a
   number or a citation to fill a gap; mark it and ask.
 - **Line endings stay LF;** scripted edits write with `newline="\n"`. Files on disk are in
@@ -56,8 +59,10 @@ that need the author's decision, and that the tree is **uncommitted**.
 
 ## Recording
 
-- Each decision goes into `TODO.md` with its date and source: "(author, YYYY-MM-DD)", or a
-  reviewer's comment ID. Options considered and not chosen stay, with the reason.
+- `TODO.md` holds the open items and the standing decisions, and its history is in git. A
+  decision goes under the section of the paper that it concerns, with its date and source:
+  "(author, YYYY-MM-DD)", or a reviewer's comment ID. An option not chosen stays with the
+  reason when the question could come back. Remove an item once its result is committed.
 - A check that supports the text but is not stated in it goes to `provenance/checks.md`.
 - A lasting rule goes to `writing_conventions.md` or `terminology.md` with its provenance.
 - Run or experiment bookkeeping (launch commands, progress, archiving) goes to a notes file

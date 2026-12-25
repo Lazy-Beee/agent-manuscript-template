@@ -119,7 +119,7 @@ A new repository contains:
 | `AGENTS.md`, `CLAUDE.md` | Rules for AI agents (`CLAUDE.md` imports `AGENTS.md` for Claude Code) |
 | `METHOD.md` | Copy of the method |
 | `README.md` | Status, structure, provenance, how to render |
-| `TODO.md` | Open items and the decision log |
+| `TODO.md` | Open items and the standing decisions |
 | `writing_conventions.md` | Prose rules: paragraphs, sentences, causes, figures, equations, Abstract, shortening |
 | `terminology.md` | One term per concept; checked automatically |
 | `notation.md` | Symbol table; checked automatically |

@@ -1,7 +1,8 @@
 # {{NAME}} — TODO
 
-Open items for `{{DRAFT}}.md`, and the record of every decision behind the text. See also
-the in-draft `*(...)*` notes. Run bookkeeping (launch, progress, archive of simulations)
+Open items for `{{DRAFT}}.md`, and the standing decisions behind the text. This file states
+what holds now. Finished items and replaced decisions are in the git history of this file. See
+also the in-draft `*(...)*` notes. Run bookkeeping (launch, progress, archive of simulations)
 does not belong here: it goes to a notes file in the run's data directory, with a one-line
 pointer from the item that needs it. Checks that support the text but are not stated in it are
 in `provenance/checks.md`.
@@ -15,14 +16,13 @@ land, state here which runs the text uses, where they are on disk, what is froze
 Item format (delete this comment once the file has real items):
 
 - [ ] **Short title stating the task.** Context, the data or files involved, and the
-      options. Decisions carry their source and date: "(author, YYYY-MM-DD)",
-      "(advisor meeting YYYY-MM-DD)", or a reviewer's comment ID such as "R2 C7".
-- [x] **Short title -- DONE YYYY-MM-DD (`abc1234`).** What was done and where. Options not
-      chosen stay with the reason. Original item: <the text as first written>.
+      options.
+
+Remove an item once its result is committed. A decision that still binds the text moves to
+"Standing decisions", under the section of the paper that it concerns.
 
 A section handed to another session or person gets a heading that says so, with the date:
 "## §6 <title> — handed to a separate session (YYYY-MM-DD)".
-A renumbering is recorded once, with its old-to-new map.
 -->
 
 ## Writing
@@ -60,13 +60,21 @@ A renumbering is recorded once, with its old-to-new map.
 `<from>..<to>`", one ported item per commit, so the next audit starts after the last
 recorded commit. Delete this section if the manuscript has no origin.)*
 
+## Standing decisions
+
+*(By section of the paper. Each entry states what holds now, the reason, and the source:
+"(author, YYYY-MM-DD)", "(advisor meeting YYYY-MM-DD)", or a reviewer's comment ID such as
+"R2 C7". An option that was considered and not chosen stays with its reason when the question
+could come back. Example: "**Section 3.** The text gives the measured inlet temperature and not
+the set value, because the two differ by 4 K (author, YYYY-MM-DD).")*
+
 ## Finalization (deferred)
 
 - [ ] Reconcile `notation.md` after the last equation edit; resolve every open issue and
       verify all symbol meanings, units and equation locations.
 - [ ] `python tools/renumber_appendices.py --write` (dry run first).
 - [ ] `python tools/renumber_citations.py --write`; reconcile `references/README.md` and
-      `references/citation_audit.md`; record the old-to-new map here.
+      `references/citation_audit.md`; put the old-to-new map into the commit message.
 - [ ] `python tools/renumber_figures_tables.py --write`; update the `figures/README.md`
       table and any script docstring that names a draft number.
 - [ ] Citation audit complete for every entry (`references/citation_audit.md`, method in
@@ -81,7 +89,3 @@ recorded commit. Delete this section if the manuscript has no origin.)*
 Every cited reference lives in `references/` (one `.bib` per cited paper, text sidecars in
 `extracted_text/`, PDFs gitignored). A reference reused from a sibling manuscript is copied
 with its `.bib`, PDF and sidecar when its citation is actually written into the draft.
-
----
-
-## Done / archived (kept for provenance)
