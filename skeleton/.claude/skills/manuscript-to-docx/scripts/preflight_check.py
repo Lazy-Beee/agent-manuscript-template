@@ -5,7 +5,8 @@ Read-only. Parses the manuscript and reports the mechanical issues that should b
 resolved before a pandoc render: figure / table numbering, citation-reference
 consistency, broken image links, AI-tell em-dashes, leftover placeholders and
 Word -> pandoc artifacts, off-house-style terminology (from terminology.md),
-optional context-aware bare-term rules, notation-table status, and common typos.
+optional context-aware bare-term rules, notation-table status, value lists split between
+math and text, and common typos.
 
 It never writes anything. The judgment checks a script cannot do reliably
 (abstract / conclusion freshness, number consistency, hallucinations, sub-panel
@@ -342,6 +343,32 @@ def check_bare_terms(body):
     return issues, "%d hit(s)" % n
 
 
+# A number, and the separators of a value list or range.
+_NUM = r"-?\d+(?:\.\d+)?"
+_SEP = r"(?:, and |, or |, | and | or | to |–)"
+# A value followed by one of these is a quantity of its own, so it does not continue the list.
+_UNIT = (r"(?:%|°|deg|wt|at\.|[μµ]|m/s|min\b|h\b|[nmck]?m\b|[nm]?s\b|[mk]?g\b|[mk]?[LVA]\b"
+         r"|[mkMG]?(?:K|W|J|N|Pa|Hz)\b)")
+_BARE_VAL = _NUM + r"(?!\d)(?!\.\d)(?!\s?[–-]\s?\d)(?!\s?" + _UNIT + ")"
+MATH_SPLIT = re.compile(r"\$[^$\n]*=\s*" + _NUM + r"\$((?:" + _SEP + _BARE_VAL + r")+)")
+
+
+def check_math_numbers(body):
+    """A value list or range split between math and text, e.g. '$x = 0.1$, 0.3, and 0.5' or
+    'from $x = 0$ to 0.5'. Word shows the first value in the math font and the others in the
+    body font. Put each value in its own math span ('$0.3$') or keep all of them outside.
+    Later bare values in the same sentence ('... 11% at 0.5') are not detected.
+    """
+    issues = []
+    n = 0
+    for ln, text in body:
+        for m in MATH_SPLIT.finditer(text):
+            issues.append((WARN, ln, "value list/range split between math and text font: ...%s..."
+                           % m.group(0)))
+            n += 1
+    return issues, "%d split(s)" % n
+
+
 def check_prose(body):
     """Curated typos, doubled words, and double spaces - a mechanical assist to the
     full read-through (checklist.md section 9), not a substitute for it."""
@@ -643,6 +670,7 @@ def main():
     run("TERMINOLOGY", check_terminology(body, terms))
     run("NOTATION", check_notation(notation_path, lines))
     run("BARE-TERMS", check_bare_terms(body))
+    run("MATH-NUMBERS", check_math_numbers(body))
     run("PROSE", check_prose(body))
 
     n_fail = sum(1 for s, _, _ in all_issues if s == FAIL)

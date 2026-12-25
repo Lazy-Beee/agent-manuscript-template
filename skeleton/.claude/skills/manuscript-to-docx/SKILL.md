@@ -82,6 +82,11 @@ Read-only. It reports, with line numbers and a FAIL/WARN/INFO severity:
   reported, and stale `Eq. (...)` locations fail.
 - **Bare terms**: optional context-aware rules (`BARE_TERM_RULES` in the script, empty by
   default) for short forms that should be spelled out.
+- **Math/text number splits**: a value list or range whose first value sits in a math span
+  and the rest in text (`$x = 0.1$, 0.3, and 0.5`, `from $x = 0$ to 0.5`). Word shows the
+  first value in the math font and the others in the body font. Put each value in its own
+  math span (`$0.3$`). A value followed by a unit or `%` counts as another quantity and is
+  not flagged. Later bare values in the same sentence are not detected, so read for them.
 - **Prose typos**: a curated set of word-confusion typos and doubled words, plus double
   spaces. Not a spellchecker; the read-through in Step 2 still matters.
 
