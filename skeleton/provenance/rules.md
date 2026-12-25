@@ -58,7 +58,8 @@ fails against "0.29 ms", because the text would write 0.30 ms.
 
 The draft sentence and its row change in the same commit. A change of data set changes the
 source, the query or the run of the row, and the check then confirms the new number. When
-sections are renumbered, the headings of `numbers.md` follow the draft, and the ids stay.
+sections are renumbered (`tools/renumber_sections.py`), the headings of `numbers.md` follow the
+draft, and the ids stay.
 
 ## Values tables
 

@@ -53,7 +53,8 @@ messages.
 
 - **Numbers are assigned late.** During drafting a new citation takes the next free number
   and a new figure gets a content name; appendices, citations and figures/tables are
-  renumbered by script at finalization (Section 11).
+  renumbered by script at finalization (Section 11). Sections are renumbered by script
+  whenever one is moved or inserted (`tools/renumber_sections.py`).
 
 ## 3. The working loop
 
@@ -235,15 +236,16 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
 
 In this order, each step a dry run first:
 
-1. `python tools/renumber_appendices.py --write`
-2. `python tools/renumber_citations.py --write`; reconcile the citation maps, put the
+1. `python tools/renumber_sections.py --write`; update the companion files that it lists
+2. `python tools/renumber_appendices.py --write`
+3. `python tools/renumber_citations.py --write`; reconcile the citation maps, put the
    old-to-new map into the commit message
-3. `python tools/renumber_figures_tables.py --write`; update `figures/README.md`
-4. Reconcile `notation.md`; resolve every open issue
-5. `python tools/check_numbers.py --uncovered`; every number has a row or a reason
-6. Preflight plus the judgment checks of the skill's `references/checklist.md`, reported
+4. `python tools/renumber_figures_tables.py --write`; update `figures/README.md`
+5. Reconcile `notation.md`; resolve every open issue
+6. `python tools/check_numbers.py --uncovered`; every number has a row or a reason
+7. Preflight plus the judgment checks of the skill's `references/checklist.md`, reported
    before anything is fixed
-7. Render and verify the docx
+8. Render and verify the docx
 
 **Final check.** The `final-check` skill repeats all checks in one pass. Its scripts take a few
 seconds and cover the numbers, numbering, terms, content that a decision keeps out, figures

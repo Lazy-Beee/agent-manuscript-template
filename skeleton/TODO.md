@@ -83,6 +83,8 @@ tables of the appendices are not counted. Example of a row (shown as a list):
 
 - [ ] Reconcile `notation.md` after the last equation edit; resolve every open issue and
       verify all symbol meanings, units and equation locations.
+- [ ] `python tools/renumber_sections.py --write` (dry run first); update the companion files
+      that it lists.
 - [ ] `python tools/renumber_appendices.py --write` (dry run first).
 - [ ] `python tools/renumber_citations.py --write`; reconcile `references/README.md` and
       `references/citation_audit.md`; put the old-to-new map into the commit message.

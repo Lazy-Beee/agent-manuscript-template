@@ -2,7 +2,7 @@
 
   S1   number register (tools/check_numbers.py), and the numbers of the Abstract and the Conclusions in the body
   S2   preflight of the skill manuscript-to-docx
-  S3   order of citations, figures and tables, and appendices (dry runs of tools/renumber_*.py)
+  S3   order of sections, citations, figures and tables, and appendices (dry runs of tools/renumber_*.py)
   S4   word, figure, table and reference counts against the limits in TODO.md
   S5   CJK characters and em-dashes
   S6   content that a decision keeps out of the text (references/phrases.md)
@@ -105,11 +105,14 @@ def from_renumber(name):
         if name == "appendices" and re.search(r"no '#+ (Appendix|A\.n) \.\.\.' ", text):
             return [("OK", "draft", "S3 no appendix section")]
         clean = len(re.findall(r"already", text))
-        want = {"citations": 1, "figures_tables": 2, "appendices": 2}[name]
+        want = {"sections": 1, "citations": 1, "figures_tables": 2, "appendices": 2}[name]
+        # the preflight reports what the other tools warn about
+        notes = re.findall(r"WARNING: (.*)", text) if name == "sections" else []
+        notes = [("LOOK", "draft", f"S3 section reference {n}") for n in notes]
         if code == 0 and clean == want and "ERROR" not in text:
-            return [("OK", "draft", f"S3 {name.replace('_', ' and ')} are in order")]
+            return notes + [("OK", "draft", f"S3 {name.replace('_', ' and ')} are in order")]
         shown = " / ".join(x.strip() for x in text.splitlines() if x.strip() and not x.startswith("manuscript"))
-        return [("MUST", "draft", f"S3 {name.replace('_', ' and ')} are not in order: {shown[:300]}")]
+        return notes + [("MUST", "draft", f"S3 {name.replace('_', ' and ')} are not in order: {shown[:300]}")]
     return parse
 
 
@@ -127,6 +130,7 @@ def main():
     jobs = {
         "number register": (["tools/check_numbers.py", "--rows"], from_register),
         "preflight": ([PREFLIGHT, c.DRAFT_NAME, "--terminology", "terminology.md", "--notation", "notation.md"], from_preflight),
+        "section order": (["tools/renumber_sections.py"], from_renumber("sections")),
         "citation order": (["tools/renumber_citations.py"], from_renumber("citations")),
         "figure order": (["tools/renumber_figures_tables.py"], from_renumber("figures_tables")),
         "appendix order": (["tools/renumber_appendices.py"], from_renumber("appendices")),

@@ -139,15 +139,17 @@ introduced, update `notation.md` before rerunning the checker.
 **Deterministic finalization order** (each tool is a dry run without `--write` and refuses
 to write when a reference does not resolve):
 
-1. `python tools/renumber_appendices.py --write`: moves complete `## A.n` blocks into
+1. `python tools/renumber_sections.py --write`: renumbers the sections by position and
+   rewrites the references to them. Then update the companion files that it lists.
+2. `python tools/renumber_appendices.py --write`: moves complete `## A.n` blocks into
    first-citation order and renumbers appendix equations and references.
-2. `python tools/renumber_citations.py --write`: renumbers citations into first-appearance
+3. `python tools/renumber_citations.py --write`: renumbers citations into first-appearance
    order and reorders the reference list. Then update the citation maps in
    `references/README.md` and `references/citation_audit.md` by hand.
-3. `python tools/renumber_figures_tables.py --write`: renumbers figures and tables by
+4. `python tools/renumber_figures_tables.py --write`: renumbers figures and tables by
    caption position in the document; preserves panel suffixes and en-dash ranges; ignores
    the abbreviated `Fig.` (reserved for external figures). Then update `figures/README.md`.
-4. Reconcile `notation.md` with the final symbols and equation locations; rerun the
+5. Reconcile `notation.md` with the final symbols and equation locations; rerun the
    preflight.
 
 ## Step 5 - Render to docx

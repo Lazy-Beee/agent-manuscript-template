@@ -105,6 +105,11 @@ class RenumberMessagesTest(unittest.TestCase):
         self.assertEqual(parse(1, "  ERROR: no '# Appendix ...' heading found")[0][0], "OK")
         self.assertEqual(parse(1, "  ERROR: no '## A.n ...' appendix sections found")[0][0], "OK")
         self.assertEqual(parse(1, "  ERROR: other")[0][0], "MUST")
+        parse = FINAL.from_renumber("sections")
+        clean = "  already in document order (no change).\n"
+        self.assertEqual([r[0] for r in parse(0, clean)], ["OK"])
+        self.assertEqual([r[0] for r in parse(0, clean + "  WARNING: L3: not rewritten")], ["LOOK", "OK"])
+        self.assertEqual([r[0] for r in parse(0, "  renumbering 1 section(s):")], ["MUST"])
 
 
 class RepositoryTest(unittest.TestCase):

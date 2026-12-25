@@ -136,7 +136,8 @@ invisible to a numbering check because the figure number itself is right.
 
 **Why:** sections get renumbered during restructuring. The script now flags
 duplicate section numbers and sibling gaps mechanically (e.g. two `3.2.1` headings
-left by a restructure), but the *semantic* layer still needs a read.
+left by a restructure), and `tools/renumber_sections.py` renumbers them with their
+references, but the *semantic* layer still needs a read.
 
 **Check:**
 - Account for every FAIL in the scripted SECTIONS result (a duplicate number is
