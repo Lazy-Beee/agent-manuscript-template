@@ -115,7 +115,7 @@ A new repository contains:
 | `METHOD.md` | Copy of the method |
 | `README.md` | Status, structure, provenance, how to render |
 | `TODO.md` | Open items and the decision log |
-| `writing_conventions.md` | Prose rules: paragraphs, sentences, figures, equations |
+| `writing_conventions.md` | Prose rules: paragraphs, sentences, causes, figures, equations, Abstract, shortening |
 | `terminology.md` | One term per concept; checked automatically |
 | `notation.md` | Symbol table; checked automatically |
 | `known_inconsistencies.md` | Accepted differences between text and code, so they are not re-raised |

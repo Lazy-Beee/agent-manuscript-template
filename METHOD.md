@@ -135,12 +135,17 @@ The authority is the repository's `writing_conventions.md` and `terminology.md`.
 - Plain engineering wording, one term per concept, conventional journal verbs, no
   em-dashes.
 - Explain a figure before using it; cite it once; captions describe only.
+- A results paragraph runs from observation to cause to conclusion. The other factors are
+  checked before a cause is named, and the wording matches the evidence.
+- An article, not a technical report: implementation details that do not help the article
+  stay out.
 - Rounded results are written bare; "approximately" only for real estimates.
 - State causes qualitatively; no "explains N% of"; no closing "remains unexplained".
 - No run bookkeeping in the text (re-runs, repeat runs, seeds); data appear as the case's.
 - Smallest sufficient edit; a language pass changes no logic and answers no other review
   item; after a restructure, check the Abstract, roadmap and Conclusions for stale claims.
-- Abstract and Conclusions are written last.
+- Abstract and Conclusions are written last. The Abstract is checked by a cold read, alone
+  and sentence by sentence.
 
 ## 7. Commits
 

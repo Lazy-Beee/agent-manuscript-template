@@ -2,10 +2,10 @@
 
 Shared writing-style standard for the manuscript prose and figures, followed jointly by the
 authors and by any AI agent editing the draft. This file covers paragraph structure,
-language, sentences, results prose, equations, figures and the source format. Word-level
-wording and punctuation live in `terminology.md`. The rules below come with the manuscript
-template; edit them to the authors' taste, and give each new rule its provenance (review
-comment, author decision, date) in the Provenance section.
+language, sentences, results prose, equations, figures, the Abstract, shortening and the
+source format. Word-level wording and punctuation live in `terminology.md`. The rules below
+come with the manuscript template; edit them to the authors' taste, and give each new rule
+its provenance (review comment, author decision, date) in the Provenance section.
 
 ## 1. Paragraph structure
 
@@ -15,6 +15,12 @@ comment, author decision, date) in the Provenance section.
   back.
 - **Open with a topic sentence, close with a summarizing one,** so the internal logic reads
   top to bottom.
+- **An opening sentence earns its place by what it introduces.** It may carry no new number.
+  A paragraph that covers several items opens with the sentence that holds them together. A
+  vague opening is replaced, not deleted. Two kinds of paragraph need no opening sentence: a
+  list of parallel settings, and a paragraph that directly continues the figure before it.
+- **A closing sentence does more than repeat the numbers before it.** The cause or the
+  implication closes the paragraph.
 - **Keep the flow tight:** every sentence advances the paragraph's single point.
 - **Lead with the point, not the setup.** Do not open on background when the paragraph's
   point is a result ("Simulations were performed with ...", "Prior work found ..."). Put the
@@ -45,6 +51,13 @@ comment, author decision, date) in the Provenance section.
 - **Name the subject and use a plain verb:** "the method calculates," "Figure 8 shows," "the
   radius increases." Avoid abstract transitions, decorative synonyms and pronouns with
   distant referents.
+- **An article, not a technical report.** Leave out implementation details that do not help
+  the article, such as solver rules and thresholds, code-level procedures, random seeds, step
+  settings and run records. Describe a mechanism by its physical behavior, and keep a
+  constant only when an equation needs it. When the model changes, the methods text adds only
+  the new physics and corrects any statement that the change makes wrong. The implementation
+  facts stay in the analysis notes, and deliberate differences from the code are listed in
+  `known_inconsistencies.md`.
 
 ## 3. Sentences
 
@@ -57,27 +70,63 @@ comment, author decision, date) in the Provenance section.
   and lists). **Do not follow a sentence with one that opens by repeating its object**
   ("... the heater raises the wall temperature. This temperature rise expands ..."): that
   pair is one sentence. Two results, or a result and its mechanism, stay apart.
-- **Keep sentences under about 30 words.** Exceptions: an enumeration, and a claim joined to
-  its consequence. A join well past 30 words means the halves were not one point.
+- **Keep sentences under about 30 words.** Exceptions: an enumeration, a claim joined to its
+  consequence, and a term defined in apposition at its first use. A join well past 30 words
+  means the halves were not one point.
 - **Use the conventional journal verb:** increase, decrease, remain, indicate, show,
   determine, govern, be attributed to; not "stands out", "exposes", "happens to reach".
 - **Cutting words must not cut content.** Numbers, operating conditions, uncertainty
   statements and resolution caveats survive a compression pass unchanged.
 - **Keep parallel results parallel:** the same slot order and phrasing for each quantity, so
-  the reader can compare them across sentences.
+  the reader can compare them across sentences. The panels of a figure and its caption follow
+  the same order.
 
 ## 4. Results prose
 
-- **State causes qualitatively.** When a result has a plausible physical cause, state the
-  cause; do not compute what share of the effect it accounts for, and do not end a
-  paragraph with "the remaining difference is not explained by any condition examined
-  here". Say what the data do show.
+- **A results paragraph runs from observation to cause to conclusion.** It treats one figure
+  panel or one question. The conclusion comes after all of its evidence. A comparison with
+  prior work follows the trend that it supports. A pointer to another section does not stand
+  between two causes of the same trend.
 - **No run or analysis bookkeeping in the text.** Re-runs, repeat runs, random-seed
   realizations and reproduction checks are not mentioned; data appear as data of the case.
   Where a second realization was the evidence, state the reason instead (e.g. a small
   sample count). Provenance goes to `provenance/`.
 - **Every quoted number has a source** and a row in `provenance/numbers.md`, which
   `tools/check_numbers.py` compares with the draft (`provenance/rules.md`).
+
+### Causes of a trend
+
+- **Check the other factors before naming a cause.** A trend against one factor can come
+  from another factor that varies with it. The section "Correlated factors" of
+  `provenance/checks.md` gives the tests and lists the pairs that were checked. A new pair is
+  checked there before the text names a cause.
+- **Match the wording to the evidence.**
+
+  | Evidence | Wording |
+  |---|---|
+  | A control case, or the trend remains with the other factors held fixed | is attributed mainly to |
+  | The cause gives only part of the trend | contributes to |
+  | The direction agrees, without a separate test | is consistent with |
+  | Two factors cannot be separated | state that they cannot be separated |
+
+- **State a cause qualitatively.** The text names the cause without the share of the effect
+  that it accounts for, and it does not end on a remainder without a known cause ("the
+  remaining difference is not explained by any condition examined here"). Numbers that
+  describe the effect itself stay.
+- **Give the basis of a cause that the reader cannot see.** When no figure, number or
+  reference in the paper shows the cause, a short phrase names its source ("The simulated
+  temperature field shows that ..."). A cause needs no such phrase when a figure, a given
+  number, a control case or a general physical argument supports it. In a paragraph that
+  compares simulation and experiment, a value that only the simulation gives is called
+  simulated.
+- **A conclusion answers the question of its paragraph,** not the question of the check behind
+  it. Write "also contributes" when the paragraph adds a second cause. Write "only part" when
+  the paragraph has first presented that cause as the full one.
+- **A cause agrees with the rest of the paper.** If one section states that the wear rate
+  levels off above 200 N, an increase from 220 to 310 N cannot explain a higher wear rate in
+  another section.
+- **"All cases" means all cases.** The scope of a statement is the set that was tested. When
+  a check covers part of the cases, the text gives their number and what they include.
 
 ## 5. Equations and appendix blocks
 
@@ -98,13 +147,65 @@ comment, author decision, date) in the Provenance section.
   panel, before any number is quoted from it.
 - **Cite a figure once, where it is introduced.** Panel-level pointers carry the panel label
   in parentheses (Figure 4(c), Figures 4(e2) and 4(f2)).
+- **One citation pattern for the results figures.** The opening paragraph names the whole
+  figure once. Each paragraph then starts with the trend, and the first sentence that gives
+  the values of a panel carries its label in parentheses. A panel with its own abscissa keeps
+  a lead sentence.
 - **Walk-through before the image, implications after the caption.**
 - **Each figure must be self-guiding**, through in-figure annotation or the text.
 - **Captions describe only;** interpretation and results go in the body.
+- **A simplified phrase may be deliberate.** Captions and method sentences leave out detail
+  that the reader does not need. Check the history of a phrase with
+  `git log -S"<phrase>" -- "{{DRAFT}}.md"` and ask the author before correcting it.
 - **Axis and colorbar units** go in brackets only when the quantity has one ("T [K]"); a
   dimensionless quantity carries no "[-]".
 
-## 7. Source format
+## 7. Abstract
+
+- **Readable before the paper.** The Abstract is read first and often alone. A reader who has
+  not read the paper must understand every sentence.
+- **Name the system.** State the material, the process or the object of study in the first
+  sentences.
+- **Say what a metric measures before giving its value.** Describe it in plain words at its
+  first use ("how far and how long each pulse changes the temperature"), then name it. A term
+  that the Abstract would use only once is replaced by what it measures.
+- **No labels from inside the paper.** Noun stacks and back-references that point to a
+  section, a table or a distant sentence fail a first reading ("the reference depth", "both
+  series"). Name what is compared ("the simulated coating thickness agrees with the
+  experiment").
+- **Every "therefore", "also" and "its" rests on the sentence before it.** A conclusion that is
+  argued only in the body stays in the Conclusions.
+- **Claim no more than the body.** The closing implication follows from a result stated in the
+  Abstract. What the body only suggests does not become a statement in the Abstract.
+- **Follow the order of the body.**
+- **Check by a cold read.** Before a change of the Abstract is committed, read the Abstract
+  alone, sentence by sentence, and mark every word that needs the body. Then compare the
+  word count of `python tools/wordcount.py` with the journal's limit.
+
+## 8. Shortening
+
+- **Cut three kinds of sentence.** The first carries no information and opens nothing ("The
+  same procedure is applied to all samples"). The second repeats what the paper gives
+  elsewhere. The third explains something in a roundabout way, and a direct sentence replaces
+  it.
+- **Give each definition, setting and reason once.** A later section uses a defined metric
+  without defining it again.
+- **Point to an appendix once per section.** A pointer in the section lead covers the
+  subsections. A later pointer stays only when it names a specific equation or a different
+  appendix.
+- **A method section describes the method.** What the simulation or the experiment then shows
+  belongs to the results.
+- **Some short statements stay.** The main text names each basic choice of the method even
+  when the appendix gives the detail. It states what the model leaves out. It keeps the reason
+  for a choice that would look arbitrary.
+- **Read both neighbors after a cut.** A sentence shortened to an isolated fact is merged into
+  a neighbor or deleted. An "also", a "therefore" or a "this" that lost its antecedent is
+  corrected. A symbol that lost its definition is defined where it is next used, and
+  `notation.md` follows.
+- **Then ask what is missing.** After a section is shortened, read it once for facts that a
+  reader needs and does not find.
+
+## 9. Source format
 
 - Display equations: `$$ ... \tag{N} $$` (appendix: `\tag{A.N}`); never the Word
   `\#\left( N \right)` form.
@@ -119,7 +220,7 @@ comment, author decision, date) in the Provenance section.
 - Placeholders in the draft: `*(to be written)*` or `[to be filled]`; the preflight fails on
   the second form until it is filled.
 
-## 8. Applying these in a revision
+## 10. Applying these in a revision
 
 **Work section by section:** revise one section, get it approved, commit it alone; run the
 mechanical checks (word count, sentence length, terminology, citations, figures, tables)
@@ -149,11 +250,16 @@ Lessons from section-by-section sweeps:
 - **Rewriting a sentence is when terminology drift shows**, most where prose describes a
   measurement or borrows a word from a neighboring method. Check it against
   `terminology.md`.
+- **After a changed opening or transition sentence, read the paragraph to its end.** The last
+  sentence was written for the old opening. Check that both point in the same direction.
 - **Prefer the smallest structural change that fixes the reading:** merge a one-sentence
   lead into the paragraph below, or move an existing sentence to the front.
+- **Check a changed equation or method statement against the implementation.** Read
+  `known_inconsistencies.md` first, because some differences are deliberate. Then search the
+  whole draft for the same statement.
 - **Do not fold another open review item into the pass.** Note it and leave it.
 
-## 9. Manuscript-specific notes
+## 11. Manuscript-specific notes
 
 *(Rules that apply to this manuscript only, each with its date and source. Example: the
 model section is self-contained for a reader who does not have the companion paper in hand;
